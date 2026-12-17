@@ -4,10 +4,12 @@
 
 | 工具 | 对应 DeepSeek API | 作用 |
 | --- | --- | --- |
-| `deepseek_web_search` | `POST /v1/tools/search` | 调用 DeepSeek 自研搜索引擎搜索网页，返回排序后的结构化结果 |
-| `deepseek_web_fetch` | `POST /v1/tools/fetch` | 抓取单个公开网页，返回 Markdown 正文 |
+| `web_search` | `POST /v1/tools/search` | 调用 DeepSeek 自研搜索引擎搜索网页，返回排序后的结构化结果 |
+| `web_fetch` | `POST /v1/tools/fetch` | 抓取单个公开网页，返回 Markdown 正文 |
 
 接口行为以 [DeepSeek 网页搜索与抓取文档](https://api-docs.deepseek.com/zh-cn/guides/search/) 为准。两个工具都是只读、开放世界（open world）工具，并已通过 MCP `annotations` 标记。
+
+工具名本身不带 `deepseek_` 或 `mcp` 前缀：客户端会把 MCP 服务器名称拼接到工具名前面，例如 MCP 名为 `deepseek` 时，在 Agent 中看到的通常是 `mcp__deepseek__web_search` 和 `mcp__deepseek__web_fetch`。
 
 ## 功能
 
@@ -25,7 +27,7 @@
 
 ## 工具说明
 
-### `deepseek_web_search`
+### `web_search`
 
 输入参数（与 Search API 一致）：
 
@@ -76,7 +78,7 @@
 
 搜索无结果时返回正常结果，文本为 `No results found.`，结构化内容为 `{"results":[]}`。
 
-### `deepseek_web_fetch`
+### `web_fetch`
 
 输入参数：
 
@@ -181,7 +183,7 @@ OpenCode V2 的本地 MCP 配置位于 `mcp.servers`。在全局配置（如 `~/
 
 `{env:DEEPSEEK_API_KEY}` 会从启动 OpenCode 的进程环境中取值，因此需要先在对应环境中设置 `DEEPSEEK_API_KEY`。不要把真实 Key 直接写进配置文件。
 
-保存后运行 `opencode mcp list` 检查连接状态（配置变更通常会热加载，必要时在 TUI 中执行 `/reload`）。OpenCode 会按 `<server>_<tool>` 规则给工具名加上服务器前缀，并可能按 Code Mode 分组；实际可用的名称以 `opencode mcp list` 或会话中显示的工具列表为准。也可以通过 `opencode mcp add ...` 添加，但手写配置更容易安全地引用环境变量。
+保存后运行 `opencode mcp list` 检查连接状态（配置变更通常会热加载，必要时在 TUI 中执行 `/reload`）。MCP 服务内部只注册 `web_search` 和 `web_fetch`；OpenCode 会按 `<server>_<tool>` 规则加上服务器前缀，并可能按 Code Mode 分组，实际可用的名称以 `opencode mcp list` 或会话中显示的工具列表为准。也可以通过 `opencode mcp add ...` 添加，但手写配置更容易安全地引用环境变量。
 
 ## 接入其他 stdio MCP 客户端
 

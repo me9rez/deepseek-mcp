@@ -178,8 +178,16 @@ func TestInitializeAndListTools(t *testing.T) {
 	}
 
 	tools := make(map[string]*mcp.Tool, len(list.Tools))
+	names := make([]string, 0, len(list.Tools))
 	for _, tool := range list.Tools {
 		tools[tool.Name] = tool
+		names = append(names, tool.Name)
+	}
+	// Tools are exposed without a server prefix: MCP clients add the server
+	// (MCP) name themselves, e.g. mcp__deepseek__web_search.
+	slices.Sort(names)
+	if want := []string{"web_fetch", "web_search"}; !slices.Equal(names, want) {
+		t.Fatalf("tool names = %v, want %v", names, want)
 	}
 
 	search := tools[SearchToolName]
