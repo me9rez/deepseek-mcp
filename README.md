@@ -102,7 +102,24 @@
 
 ## 安装与构建
 
-### 直接安装
+### 下载预编译二进制
+
+从 [Releases](https://github.com/me9rez/deepseek-mcp/releases/latest) 下载对应平台的压缩包：
+
+| 平台 | 架构 | 文件 |
+| --- | --- | --- |
+| Windows | x64 | `deepseek-mcp_<version>_windows_amd64.zip` |
+| Windows | ARM64 | `deepseek-mcp_<version>_windows_arm64.zip` |
+| Linux | x64 | `deepseek-mcp_<version>_linux_amd64.tar.gz` |
+| Linux | ARM64 | `deepseek-mcp_<version>_linux_arm64.tar.gz` |
+| macOS | Intel | `deepseek-mcp_<version>_darwin_amd64.tar.gz` |
+| macOS | Apple Silicon | `deepseek-mcp_<version>_darwin_arm64.tar.gz` |
+
+每个压缩包内含单个可执行文件和 `README.md`。全部产物均以 `CGO_ENABLED=0` 构建，不依赖 cgo。`checksums.txt` 提供所有压缩包的 SHA-256 校验值。
+
+解压后把可执行文件加入 `PATH`，或在 MCP 客户端配置里填写它的绝对路径。Linux/macOS 可能需要先执行 `chmod +x deepseek-mcp`。
+
+### 使用 go install
 
 ```powershell
 go install github.com/me9rez/deepseek-mcp/cmd/deepseek-mcp@latest
